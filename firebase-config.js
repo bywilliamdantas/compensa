@@ -8,6 +8,6 @@ window.FIREBASE = {
   appId: "1:65465861576:web:486b519bc0c526d668acfd"
 };
 // Chave de site do reCAPTCHA Enterprise (App Check). Também é pública. Sem ela a IA não responde.
-window.RECAPTCHA = "";
+window.RECAPTCHA = "6LeHrlEuAAAAAE1fxW7MwMltwoJJi6FlyuE_DkAg";
 // Modelos do Firebase AI Logic, do preferido ao reserva. Se um sair do ar ou atingir o limite, o app tenta o próximo.
 window.MODELOS = ["gemini-4-hydrogen", "gemini-3.8-flash", "gemini-3.5-flash-lite"];

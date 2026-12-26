@@ -1,5 +1,5 @@
 // Guarda o app para abrir sem internet. Os preços ficam no Firestore, que tem a própria cópia offline e não passa por aqui.
-const V='13.5.0',C='compensa-v1',B='compensa-libs-'+V;
+const V='13.5.0',C='compensa-v2',B='compensa-libs-'+V;
 const F=['./','index.html','nuvem.js','firebase-config.js','manifest.webmanifest','icone-192.png'];
 const L=['app','app-check','auth','firestore','ai'].map(x=>`https://www.gstatic.com/firebasejs/${V}/firebase-${x}.js`);
 self.addEventListener('install',v=>v.waitUntil(Promise.all([caches.open(C).then(c=>c.addAll(F)),caches.open(B).then(c=>c.addAll(L)).catch(()=>{})]).then(()=>self.skipWaiting())));
