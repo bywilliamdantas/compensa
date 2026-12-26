@@ -1,0 +1,23 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Troque pelo e-mail Google do responsavel ao publicar no console.
+    function verificado() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+    function dono() {
+      return verificado() && request.auth.token.email == 'EMAIL_DO_RESPONSAVEL';
+    }
+    function autorizado() {
+      return dono() || (verificado() && exists(/databases/$(database)/documents/acessos/$(request.auth.token.email)));
+    }
+    match /acessos/{email} {
+      allow get: if verificado() && request.auth.token.email == email;
+      allow read, write: if dono();
+    }
+    match /produtos/{id} { allow read, write: if autorizado(); }
+    match /mercados/{id} { allow read, write: if autorizado(); }
+    match /lista/{id} { allow read, write: if autorizado(); }
+    match /config/{id} { allow read, write: if autorizado(); }
+  }
+}
