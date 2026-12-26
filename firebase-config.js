@@ -1,11 +1,11 @@
 // Configuração pública do app Web do Firebase. Não é senha: o acesso aos dados é controlado pelas regras do Firestore.
 window.FIREBASE = {
-  apiKey: "",
-  authDomain: "",
-  projectId: "",
-  storageBucket: "",
-  messagingSenderId: "",
-  appId: ""
+  apiKey: "AIzaSyBpOSl1m-BLsXBxSiLDm0dGHSxma2Xonj0",
+  authDomain: "compensa-precos.firebaseapp.com",
+  projectId: "compensa-precos",
+  storageBucket: "compensa-precos.firebasestorage.app",
+  messagingSenderId: "65465861576",
+  appId: "1:65465861576:web:486b519bc0c526d668acfd"
 };
 // Chave de site do reCAPTCHA Enterprise (App Check). Também é pública. Sem ela a IA não responde.
 window.RECAPTCHA = "";
